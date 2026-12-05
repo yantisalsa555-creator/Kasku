@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KasKu - Masuk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="mobile-container p-4 justify-content-between">
+    <div>
+      <div class="rounded-4 overflow-hidden shadow mb-3" style="width: 80px; height: 80px;">
+        <img src="assets/images/logo.svg" alt="Logo KasKu" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+
+      <div class="mb-4">
+        <h3 class="fw-bold text-navy">Selamat datang! 👋</h3>
+        <p class="text-muted small">Masuk dan kelola kas kelas dengan mudah.</p>
+      </div>
+
+      <form id="loginForm">
+        <!-- Kotak Peringatan Error (Awalnya tersembunyi dengan class d-none) -->
+        <div id="loginAlert" class="alert alert-danger py-2 px-3 small rounded-3 mb-3 d-none" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+            <span id="loginAlertMessage">Email atau password salah!</span>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium">Email atau username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-envelope text-muted"></i></span>
+            <input type="email" id="email" class="form-control form-control-custom border-start-0 ps-2" placeholder="siswa@kelas.sch.id" required>
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small fw-medium">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-lock text-muted"></i></span>
+            <input type="password" id="password" class="form-control form-control-custom border-start-0 border-end-0 px-2" placeholder="••••••••" required>
+            <span class="input-group-text bg-light border-start-0 rounded-end-4 pe-3" id="togglePassword" style="cursor: pointer;"><i class="bi bi-eye text-muted"></i></span>
+          </div>
+        </div>
+
+        <div class="text-end mb-4">
+          <a href="#" class="small text-decoration-none text-primary fw-medium">Lupa Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom mb-3 shadow-sm">Login</button>
+      </form>
+    </div>
+
+    <div class="text-center pb-3">
+      <span class="small text-muted">Belum punya akun?</span>
+      <a href="register.html" class="small text-decoration-none text-primary fw-bold ms-1">Daftar Akun</a>
+      <div class="mt-4"><small class="text-muted" style="font-size: 10px;">PROTOTYPE · AKUN CONTOH</small></div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

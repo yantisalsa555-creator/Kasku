@@ -1,0 +1,15 @@
+{
+  "name": "KasKu - Kas Kelas",
+  "short_name": "KasKu",
+  "start_url": "/frontend/login.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "assets/images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

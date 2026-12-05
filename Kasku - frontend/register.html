@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KasKu - Daftar Akun</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="mobile-container p-4 justify-content-between">
+    <div>
+      <div class="mb-3 mt-2">
+        <a href="login.html" class="text-navy fs-5 text-decoration-none"><i class="bi bi-arrow-left"></i></a>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="fw-bold text-navy">Buat akun baru</h3>
+        <p class="text-muted small">Mulai catat kas kelas secara lebih rapi.</p>
+      </div>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <div class="mb-3">
+          <label class="form-label small fw-medium">Nama lengkap</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-person text-muted"></i></span>
+            <input type="text" id="name" class="form-control form-control-custom border-start-0 ps-2" placeholder="Masukkan nama lengkap" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium">Email</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-envelope text-muted"></i></span>
+            <input type="email" id="regEmail" class="form-control form-control-custom border-start-0 ps-2" placeholder="Masukkan email aktif" required>
+          </div>
+        </div>
+
+        <!-- Input Password dengan Tombol Mata -->
+        <div class="mb-3">
+          <label class="form-label small fw-medium">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-lock text-muted"></i></span>
+            <input type="password" id="regPassword" class="form-control form-control-custom border-start-0 border-end-0 ps-2" placeholder="Minimal 8 karakter" required minlength="8">
+            <button class="input-group-text bg-light border-start-0 rounded-end-4 pe-3" type="button" id="toggleRegPassword" style="border: var(--bs-border-width) solid var(--bs-border-color);">
+              <i class="bi bi-eye-slash text-muted" id="iconRegPassword"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Konfirmasi Password dengan Tombol Mata -->
+        <div class="mb-3">
+          <label class="form-label small fw-medium">Konfirmasi password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0 rounded-start-4 ps-3"><i class="bi bi-lock text-muted"></i></span>
+            <input type="password" id="confirmPassword" class="form-control form-control-custom border-start-0 border-end-0 ps-2" placeholder="Ulangi password" required>
+            <button class="input-group-text bg-light border-start-0 rounded-end-4 pe-3" type="button" id="toggleConfirmPassword" style="border: var(--bs-border-width) solid var(--bs-border-color);">
+              <i class="bi bi-eye-slash text-muted" id="iconConfirmPassword"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="errorMsg" class="text-danger small mb-3 text-center" style="display: none;">Lengkapi semua kolom untuk melanjutkan.</div>
+
+        <button type="submit" class="btn btn-primary-custom mb-3 shadow-sm">Daftar</button>
+      </form>
+    </div>
+
+    <div class="text-center pb-3">
+      <span class="small text-muted">Sudah punya akun?</span>
+      <a href="login.html" class="small text-decoration-none text-primary fw-bold ms-1">Login</a>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

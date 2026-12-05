@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KasKu - Detail Transaksi</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .custom-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1050;
+    }
+
+    .custom-modal-card {
+      background: white;
+      padding: 30px 24px;
+      border-radius: 20px;
+      width: 85%;
+      max-width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      animation: scaleIn 0.2s ease-in-out;
+    }
+
+    @keyframes scaleIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mobile-container pb-4 justify-content-between">
+
+    <div>
+      <!-- Header -->
+      <div class="p-4 d-flex align-items-center gap-3">
+        <a href="riwayat.html" class="text-navy fs-5 text-decoration-none">
+          <i class="bi bi-arrow-left"></i>
+        </a>
+        <h5 class="fw-bold text-navy m-0">Detail Transaksi</h5>
+      </div>
+
+      <!-- Informasi Utama -->
+      <div class="px-4 text-center my-3">
+        <div class="bg-success bg-opacity-10 text-success rounded-circle d-inline-flex justify-content-center align-items-center mb-3"
+          style="width: 70px; height: 70px;">
+          <i class="bi bi-check-lg fs-2"></i>
+        </div>
+
+        <h4 class="fw-bold text-navy" id="detailTypeLabel">Memuat...</h4>
+        <h2 class="fw-bold text-primary-custom mb-4" id="detailAmount">Rp 0</h2>
+      </div>
+
+      <!-- Detail Informasi -->
+      <div class="px-4">
+        <div class="bg-light p-4 rounded-4">
+
+          <div class="d-flex justify-content-between mb-3">
+            <span class="text-muted small">Status</span>
+            <span class="fw-medium small text-success">Tercatat</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3">
+            <span class="text-muted small">Kategori</span>
+            <span class="fw-medium small text-navy" id="detailCategory">-</span>
+          </div>
+
+          <div class="d-flex justify-content-between mb-3">
+            <span class="text-muted small">Tanggal</span>
+            <span class="fw-medium small text-navy" id="detailDate">-</span>
+          </div>
+
+          <div class="d-flex justify-content-between">
+            <span class="text-muted small">Catatan</span>
+            <span class="fw-medium small text-navy" id="detailNotes">-</span>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Tombol Aksi -->
+    <div class="px-4 d-flex gap-2">
+      <button id="btnEdit" class="btn btn-outline-primary flex-fill rounded-4 py-2 fw-medium">
+        Edit
+      </button>
+
+      <button id="btnDelete" class="btn btn-danger flex-fill rounded-4 py-2 fw-medium">
+        Hapus
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="customModalOverlay" class="custom-modal-overlay">
+    <div class="custom-modal-card">
+
+      <div id="modalIconContainer"
+        class="rounded-circle d-inline-flex justify-content-center align-items-center mb-3"
+        style="width: 60px; height: 60px;">
+        <i id="modalIcon" class="fs-3"></i>
+      </div>
+
+      <h4 class="fw-bold text-navy mb-2" id="modalTitle">Konfirmasi</h4>
+
+      <p class="text-muted small mb-4" id="modalMessage">
+        Apakah anda yakin?
+      </p>
+
+      <div id="modalButtons" class="d-flex gap-2"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+
+      // Mengambil ID transaksi dari URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+
+      // Elemen detail
+      const detailTypeLabel = document.getElementById('detailTypeLabel');
+      const detailAmount = document.getElementById('detailAmount');
+      const detailCategory = document.getElementById('detailCategory');
+      const detailDate = document.getElementById('detailDate');
+      const detailNotes = document.getElementById('detailNotes');
+
+      // Elemen modal
+      const overlay = document.getElementById('customModalOverlay');
+      const modalIconContainer = document.getElementById('modalIconContainer');
+      const modalIcon = document.getElementById('modalIcon');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMessage = document.getElementById('modalMessage');
+      const modalButtons = document.getElementById('modalButtons');
+
+      if (!id) {
+        alert('ID transaksi tidak ditemukan.');
+        window.location.href = 'riwayat.html';
+        return;
+      }
+
+      // MENGAMBIL DETAIL TRANSAKSI DARI BACKEND
+      try {
+        const response = await fetch(
+          `${CONFIG.BASE_URL}/transactions/${encodeURIComponent(id)}`
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Gagal mengambil detail transaksi.');
+        }
+
+        const transaction = result.data;
+
+        // Menampilkan data sesuai ID transaksi
+        detailTypeLabel.innerText =
+          transaction.type === 'pemasukan' ? 'Pemasukan' : 'Pengeluaran';
+
+        detailAmount.innerText =
+          'Rp ' + Number(transaction.amount).toLocaleString('id-ID');
+
+        detailCategory.innerText = transaction.category || '-';
+
+        // Format tanggal tanpa pergeseran zona waktu
+        if (transaction.date) {
+          const datePart = String(transaction.date).slice(0, 10);
+          const [year, month, day] = datePart.split('-').map(Number);
+
+          detailDate.innerText = new Date(year, month - 1, day)
+            .toLocaleDateString('id-ID', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            });
+        } else {
+          detailDate.innerText = '-';
+        }
+
+        detailNotes.innerText = transaction.title || '-';
+
+        // Warna nominal
+        detailAmount.classList.toggle(
+          'text-danger',
+          transaction.type === 'pengeluaran'
+        );
+
+        detailAmount.classList.toggle(
+          'text-primary-custom',
+          transaction.type === 'pemasukan'
+        );
+
+      } catch (error) {
+        console.error('Gagal mengambil detail:', error);
+        alert(error.message || 'Gagal terhubung ke backend.');
+        window.location.href = 'riwayat.html';
+        return;
+      }
+
+      // FUNGSI TOMBOL HAPUS
+      document.getElementById('btnDelete').addEventListener('click', () => {
+
+        modalIconContainer.className =
+          'rounded-circle d-inline-flex justify-content-center align-items-center mb-3 bg-warning bg-opacity-10 text-warning';
+
+        modalIcon.className = 'bi bi-exclamation-triangle fs-3';
+        modalTitle.innerText = 'Konfirmasi Hapus';
+        modalMessage.innerText =
+          'Apakah anda yakin ingin menghapus transaksi ini?';
+
+        modalButtons.innerHTML = `
+          <button id="btnCancelModal"
+            class="btn btn-outline-secondary flex-fill rounded-pill py-2 fw-medium">
+            Batal
+          </button>
+
+          <button id="btnConfirmDelete"
+            class="btn btn-danger flex-fill rounded-pill py-2 fw-medium">
+            OK
+          </button>
+        `;
+
+        overlay.style.display = 'flex';
+
+        document.getElementById('btnCancelModal').addEventListener('click', () => {
+          overlay.style.display = 'none';
+        });
+
+        document.getElementById('btnConfirmDelete').addEventListener('click', async () => {
+
+          try {
+            const response = await fetch(
+              `${CONFIG.BASE_URL}/transactions/${encodeURIComponent(id)}`,
+              {
+                method: 'DELETE'
+              }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+              throw new Error(result.message || 'Gagal menghapus transaksi.');
+            }
+
+            modalIconContainer.className =
+              'rounded-circle d-inline-flex justify-content-center align-items-center mb-3 bg-success bg-opacity-10 text-success';
+
+            modalIcon.className = 'bi bi-check-lg fs-2';
+            modalTitle.innerText = 'Berhasil!';
+            modalMessage.innerText =
+              'Transaksi berhasil dihapus dari database.';
+
+            modalButtons.innerHTML = `
+              <button id="btnSuccessOk"
+                class="btn btn-primary w-100 rounded-pill py-2 fw-medium">
+                OK
+              </button>
+            `;
+
+            document.getElementById('btnSuccessOk').addEventListener('click', () => {
+              window.location.href = 'riwayat.html';
+            });
+
+          } catch (error) {
+            console.error('Error delete:', error);
+            alert(error.message || 'Terjadi kesalahan koneksi ke server backend.');
+            overlay.style.display = 'none';
+          }
+        });
+      });
+
+      // TOMBOL EDIT
+      document.getElementById('btnEdit').addEventListener('click', () => {
+        window.location.href = `transaksi.html?id=${encodeURIComponent(id)}`;
+      });
+
+    });
+  </script>
+
+</body>
+</html>
